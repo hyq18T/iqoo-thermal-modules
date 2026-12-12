@@ -1,8 +1,20 @@
-# iQOO 15 温控管家（iqoo15-thermal）
+# iQOO 15 / 15 Ultra 温控管家（iqoo15-thermal）
 
-适配：iQOO 15 / V2505A / PD2505，Android 16（内核 6.12.58），KernelSU（Magisk 亦可，WebUI 需管理器支持）
+适配：iQOO 15 / 15 Ultra（V2505A/PD2505、V2546/PD2506），Android 16（内核 6.12.58），KernelSU（Magisk 亦可，WebUI 需管理器支持）
 通用：其它 vivo / iQOO 机型走通用模式，只要内核开放可写 `emul_temp` 即可伪装，未识别热区归入「其他热区」；厂商级激进操作（停温控服务 / rmmod / 改 PEM / 风扇）只在已验证的 iQOO 15 上执行，「解除温控降频」在通用机型默认关闭
 
+## v1.8.3 CPU 固件墙 / 风扇接管 / 15 Ultra
+
+- 修复 `cpu-hw-trip-*` 温控墙没有抬到 105°C：
+  - `keep_real.conf` 原本排除了 `cpu-hw-trip-*`，软墙逻辑不会碰它
+  - 固件 dyntj 墙上限 105001，写 110000 会 `-ERANGE`
+  - 现在单独写 **105000**，停 `thermal-engine` 后等 6 秒，最多重试 20 次（SCM 刚停会 `-EACCES`）
+- 写入放在后台执行，避免 WebUI 同步调用卡住；开机 `verify` 会复核，被回写则重写
+- `status` 新增 `hw_trip` / `hw_target`，可直接确认 CPU 固件墙
+- 风扇接管改用 `fanctld` + `fan.conf`，增加 pid 校验、配置指纹、孤儿进程清理，还原时停风扇并归零
+- 新增 iQOO 15 Ultra（PD2506 / V2546）识别；风扇机型跳过 `rmmod qti_cpufreq_cdev`，`cooling_device` 清零跳过 `*fan*`
+- 补 `thml_key_type` 原值备份/还原
+- 注意：CPU 105°C 属于「解除温控降频」，只开「提高温控墙」时不会强停 thermal-engine
 ## v1.8.1 关键修复（P0）
 
 - 修复开机不会启动动态伪装：`service.sh` 调用的 `dynd-start` 未注册，现补上该命令
@@ -57,7 +69,7 @@
 - 只读节点伪装：USB 口 / 无线充 / USB 连接器 / 主副板 / 放电曲线 / `bat_therm`，用 bind mount 覆盖
 - 电池循环次数伪装（默认 22 次），覆盖所有带 `cycle_count` 的 power_supply 及其 uevent
 - uevent 同步守护：自动发现机型上的电量计/充电器节点，每 10 秒重生成假 uevent
-- 解除温控降频（iQOO 15）：温度墙抬到 110°C、CPU 频率上限恢复硬件最大值、冷却设备清零，并关闭厂商温控服务与 PEM 限制
+- 解除温控降频（iQOO 15 / 15 Ultra）：温度墙抬到 110°C、CPU 频率上限恢复硬件最大值、冷却设备清零，并关闭厂商温控服务与 PEM 限制
 - 「提高温控墙」与「解除温控降频」独立于温度伪装，关掉温度伪装后仍单独生效
 - 提高温控墙时自动跳过 `critical` 与未启用的 trip，只处理普通降频墙
 - 外观设置：跟随系统深浅色、自定义壁纸、玻璃模糊、触感反馈、页面切换动画
@@ -65,7 +77,7 @@
 - 安装时检测机型 / Root 方案 / 冲突模块，非 vivo 或内核不支持 `emul_temp` 会拒绝安装
 
 ## 安装
-管理器安装 `release/iqoo15_thermal_v1.8.1.zip`，安装后脚本立即生效，开机脚本下次启动接管。
+管理器安装 `release/iqoo15_thermal_v1.8.3.zip`，安装后脚本立即生效，开机脚本下次启动接管。
 
 ## 异常恢复
 开机脚本支持安全模式：新建空文件 `/data/adb/iqoo15_thermal_data/safe_mode` 后重启，模块开机阶段不做任何写入；删除该文件即恢复。
