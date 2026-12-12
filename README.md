@@ -4,7 +4,7 @@
 
 | 分支 | 设备 | 说明 |
 |---|---|---|
-| [iqoo15-thermal](../../tree/iqoo15-thermal) | iQOO 15（V2505A / PD2505） | 15 分类温度伪装 34°C + 只读节点伪装 + 电池循环伪装 + 解除温控降频 |
+| [iqoo15-thermal](../../tree/iqoo15-thermal) | iQOO 15 / 15 Ultra（V2505A/PD2505、V2546/PD2506） | 15 分类温度伪装 34°C + 只读节点伪装 + 电池循环伪装 + 解除温控降频 |
 | [iqoo9-thermal](../../tree/iqoo9-thermal) | iQOO 9 | AaTempSpoof 内核模块版：温度伪装 + 温控墙解除 |
 | [iqoo9-chg-temp-spoof](../../tree/iqoo9-chg-temp-spoof) | iQOO 9 | 充电链路温度伪装（kretprobe，36°C） |
 
