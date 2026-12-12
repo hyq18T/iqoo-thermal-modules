@@ -91,6 +91,11 @@ if [ "$is_iq15" != "1" ]; then
 	ui_print "! 「解除温控降频」默认关闭，仅执行安全的冷却清零与频率还原"
 	ui_print "! 当前机型：$model"
 fi
+case "$device$model" in
+	*PD2506*|*V2546*)
+		ui_print "! 15 Ultra：暂不启用解除温控降频/风扇接管，保留原厂风扇控制"
+		;;
+esac
 if [ "$has_cms" != "1" ]; then
 	ui_print "! 注意：未找到 /sys/class/cms_class"
 	ui_print "! 电池上报温度锁定、连接器温度、循环伪装将不可用，温度热区伪装仍可正常使用"
