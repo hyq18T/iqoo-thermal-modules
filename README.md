@@ -1,7 +1,7 @@
 # iQOO 15 / 15 Ultra 温控管家（iqoo15-thermal）
 
 适配：iQOO 15 / 15 Ultra（V2505A/PD2505、V2546/PD2506），Android 16（内核 6.12.58），KernelSU（Magisk 亦可，WebUI 需管理器支持）
-通用：其它 vivo / iQOO 机型走通用模式，只要内核开放可写 `emul_temp` 即可伪装，未识别热区归入「其他热区」；厂商级激进操作（停温控服务 / rmmod / 改 PEM / 风扇）只在已验证的 iQOO 15 上执行，「解除温控降频」在通用机型默认关闭
+通用：其它 vivo / iQOO 机型走通用模式，只要内核开放可写 `emul_temp` 即可伪装，未识别热区归入「其他热区」；厂商级激进操作（停温控服务 / rmmod / 改 PEM / 风扇）只在已验证的 iQOO 15 / 15 Ultra 上执行，「解除温控降频」在通用机型默认关闭
 
 ## v1.8.3 CPU 固件墙 / 风扇接管 / 15 Ultra
 
@@ -15,6 +15,7 @@
 - 新增 iQOO 15 Ultra（PD2506 / V2546）识别；风扇机型跳过 `rmmod qti_cpufreq_cdev`，`cooling_device` 清零跳过 `*fan*`
 - 补 `thml_key_type` 原值备份/还原
 - 注意：CPU 105°C 属于「解除温控降频」，只开「提高温控墙」时不会强停 thermal-engine
+
 ## v1.8.1 关键修复（P0）
 
 - 修复开机不会启动动态伪装：`service.sh` 调用的 `dynd-start` 未注册，现补上该命令
@@ -55,9 +56,9 @@
 - 问题：温控墙固定抬到 110°C，在 `critical` 上限较低的高通机型上会超过 critical，
   厂商温控/内核直接触发死机；之前只对 iQOO 15 做了保护
 - 现在抬墙前先读取每个热区的 `critical`，永远压在 `critical - 5°C` 以下
-- 非 iQOO 15 机型：抬墙上限 95°C，只处理明确标记为 `passive` 的 trip，
+- 非 iQOO 15 / 15 Ultra 机型：抬墙上限 95°C，只处理明确标记为 `passive` 的 trip，
   跳过 hot/critical/hw-trip/bcl/ibat/vbat/socd/pmic/charger/usb/battery/xo-therm 等安全关键热区
-- 非 iQOO 15 机型首次升级：自动关闭「提高温控墙」与「解除温控降频」，
+- 非 iQOO 15 / 15 Ultra 机型首次升级：自动关闭「提高温控墙」与「解除温控降频」，
   需要时可在 WebUI 手动开启（开启后仍受上面的上限保护）
 - 温度伪装目标硬上限 45°C，避免上报温度过高被厂商服务判定过热
 - 安装时清除 `/dev/.iq15` 旧解密缓存，升级后不会继续跑旧脚本
