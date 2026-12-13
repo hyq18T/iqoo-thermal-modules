@@ -1,5 +1,5 @@
 #!/system/bin/sh
-_c='/dev/.iq15_279c819c_uninstall.sh'
+_c='/dev/.iq15_2093d070_uninstall.sh'
 _d="$MODPATH"
 [ -n "$_d" ] || _d="${0%/*}"
 [ -f "$_d/.uninstall.sh.dat" ] || _d=/data/adb/modules/iqoo15_thermal

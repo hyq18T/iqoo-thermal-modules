@@ -3,6 +3,13 @@
 适配：iQOO 15 / 15 Ultra（V2505A/PD2505、V2546/PD2506），Android 16（内核 6.12.58），KernelSU（Magisk 亦可，WebUI 需管理器支持）
 通用：其它 vivo / iQOO 机型走通用模式，只要内核开放可写 `emul_temp` 即可伪装，未识别热区归入「其他热区」；厂商级激进操作（停温控服务 / rmmod / 改 PEM / 风扇）只在已验证的 iQOO 15 上执行；15 Ultra 半解限（保留原厂温控/风扇），「解除温控降频」在通用机型默认关闭
 
+## v1.8.8 风扇识别通用化
+
+- `is_fan_dev` 用 `/dev/fanpwm` 或 15U 型号识别，不再只认 15U
+- 所有风扇机型默认不伪装 `ddr`、`main_batt_temp`、`tz_shell`、`tz_game_shell`
+- 完整解锁 + fanctld 接管只在已验证的 iQOO 15 / 15U 上启用
+- 其它风扇机型保留原厂 thermal-engine / 风扇，避免 fanctld 与原厂控制打架
+- 非风扇机型不变，继续全量伪装
 ## v1.8.7 风扇机型完整解锁 + fanctld 接管
 
 - 风扇机型（15U）默认不伪装 `ddr`、`main_batt_temp`、`tz_shell`、`tz_game_shell`
@@ -111,7 +118,7 @@
 - 安装时检测机型 / Root 方案 / 冲突模块，非 vivo 或内核不支持 `emul_temp` 会拒绝安装
 
 ## 安装
-管理器安装 `release/iqoo15_thermal_v1.8.7.zip`，安装后脚本立即生效，开机脚本下次启动接管。
+管理器安装 `release/iqoo15_thermal_v1.8.8.zip`，安装后脚本立即生效，开机脚本下次启动接管。
 
 ## 异常恢复
 开机脚本支持安全模式：新建空文件 `/data/adb/iqoo15_thermal_data/safe_mode` 后重启，模块开机阶段不做任何写入；删除该文件即恢复。
