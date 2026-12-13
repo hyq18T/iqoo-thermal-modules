@@ -93,7 +93,7 @@ if [ "$is_iq15" != "1" ]; then
 fi
 case "$device$model" in
 	*PD2506*|*V2546*)
-		ui_print "! 15 Ultra：半解限，保留原厂温控/风扇；CPU 105 由后台补写尝试"
+		ui_print "! 15 Ultra：完整解锁 + fanctld 接管风扇；ddr/main_batt_temp/tz_shell 不伪装"
 		;;
 esac
 if [ "$has_cms" != "1" ]; then

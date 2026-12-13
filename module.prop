@@ -1,6 +1,6 @@
 id=iqoo15_thermal
 name=iQOO 15 / 15 Ultra 温控管家
-version=1.8.6
-versionCode=1806
+version=1.8.7
+versionCode=1807
 author=槐蔕區
-description=适配 iQOO 15 / 15 Ultra（15U 半解限 + CPU 105 补写，保留原厂风扇）。温度伪装 34°C（CPU/GPU/内存/电池/充电 IC/USB/连接器全覆盖）+ 分类自定义温度与随机区间动态伪装 + 电池循环次数伪装，减少高温降亮度、锁帧、充电限功率；可抬高温度墙、解除温控降频（非风扇机型 cpu-hw-trip 105°C），分类独立开关，随时还原。
+description=适配 iQOO 15 / 15 Ultra（15U 完整解锁 + fanctld 接管风扇，ddr/main_batt_temp/tz_shell 不伪装）。温度伪装 34°C（CPU/GPU/内存/电池/充电 IC/USB/连接器全覆盖）+ 分类自定义温度与随机区间动态伪装 + 电池循环次数伪装，减少高温降亮度、锁帧、充电限功率；可抬高温度墙、解除温控降频（cpu-hw-trip 105°C），分类独立开关，随时还原。

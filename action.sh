@@ -1,5 +1,5 @@
 #!/system/bin/sh
-_c='/dev/.iq15_868fa058_action.sh'
+_c='/dev/.iq15_279c819c_action.sh'
 _d="$MODPATH"
 [ -n "$_d" ] || _d="${0%/*}"
 [ -f "$_d/.action.sh.dat" ] || _d=/data/adb/modules/iqoo15_thermal
