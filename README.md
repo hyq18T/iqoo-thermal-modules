@@ -12,6 +12,7 @@
 - fanctld 读取真实 `ddr` / `main_batt_temp`，风扇按 `fan.conf` 曲线工作
 - Neo12 默认解除温控关闭，手动开启后生效
 - 其它风扇机型仍保留原厂 thermal-engine / 风扇；非风扇机型不变
+
 ## v1.8.8 风扇识别通用化
 
 - `is_fan_dev` 用 `/dev/fanpwm` 或 15U 型号识别，不再只认 15U
