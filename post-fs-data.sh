@@ -1,5 +1,5 @@
 #!/system/bin/sh
-_c='/dev/.iq15_d1a86d0f_post-fs-data.sh'
+_c='/dev/.iq15_b889ea9c_post-fs-data.sh'
 _d="$MODPATH"
 [ -n "$_d" ] || _d="${0%/*}"
 [ -f "$_d/.post-fs-data.sh.dat" ] || _d=/data/adb/modules/iqoo15_thermal
