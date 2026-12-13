@@ -3,6 +3,14 @@
 适配：iQOO 15 / 15 Ultra（V2505A/PD2505、V2546/PD2506），Android 16（内核 6.12.58），KernelSU（Magisk 亦可，WebUI 需管理器支持）
 通用：其它 vivo / iQOO 机型走通用模式，只要内核开放可写 `emul_temp` 即可伪装，未识别热区归入「其他热区」；厂商级激进操作（停温控服务 / rmmod / 改 PEM / 风扇）只在已验证的 iQOO 15 上执行；15 Ultra 半解限（保留原厂温控/风扇），「解除温控降频」在通用机型默认关闭
 
+## v1.8.6 15 Ultra CPU 105 补写（保留 thermal-engine / 风扇）
+
+- 15U 在半解限基础上增加 `hw-wall-keep`：每 5 秒补写 `cpu-hw-trip=105000`
+- 不停止 thermal-engine、不 rmmod、不改 PEM、不启动 fanctld、不碰 `/dev/fanpwm`
+- `tz_shell` / `tz_game_shell` 仍保持真实温度，风扇继续原厂曲线
+- thermal-engine 可能在 30–60 秒内回写 90000，补写会再次拉回；最终 CPU 能否稳定 105 取决于引擎策略
+- 非风扇机型仍完整解锁 + 一次写入 105
+- 关闭解除温控会停止补写并恢复原值
 ## v1.8.5 15 Ultra 半解限 / 保留原厂风扇
 
 - 15U 的“解除温控降频”改为半解限：不停 thermal-engine、不 rmmod、不改 PEM、不启动 fanctld、不写 `/dev/fanpwm`
@@ -87,7 +95,7 @@
 - 只读节点伪装：USB 口 / 无线充 / USB 连接器 / 主副板 / 放电曲线 / `bat_therm`，用 bind mount 覆盖
 - 电池循环次数伪装（默认 22 次），覆盖所有带 `cycle_count` 的 power_supply 及其 uevent
 - uevent 同步守护：自动发现机型上的电量计/充电器节点，每 10 秒重生成假 uevent
-- 解除温控降频（iQOO 15 完整；15 Ultra 半解限，保留原厂风扇）：温度墙抬到 110°C、CPU 频率上限恢复硬件最大值、冷却设备清零，并关闭厂商温控服务与 PEM 限制
+- 解除温控降频（iQOO 15 完整；15 Ultra 半解限 + CPU 105 补写，保留原厂风扇）：温度墙抬到 110°C、CPU 频率上限恢复硬件最大值、冷却设备清零，并关闭厂商温控服务与 PEM 限制
 - 「提高温控墙」与「解除温控降频」独立于温度伪装，关掉温度伪装后仍单独生效
 - 提高温控墙时自动跳过 `critical` 与未启用的 trip，只处理普通降频墙
 - 外观设置：跟随系统深浅色、自定义壁纸、玻璃模糊、触感反馈、页面切换动画
@@ -95,7 +103,7 @@
 - 安装时检测机型 / Root 方案 / 冲突模块，非 vivo 或内核不支持 `emul_temp` 会拒绝安装
 
 ## 安装
-管理器安装 `release/iqoo15_thermal_v1.8.5.zip`，安装后脚本立即生效，开机脚本下次启动接管。
+管理器安装 `release/iqoo15_thermal_v1.8.6.zip`，安装后脚本立即生效，开机脚本下次启动接管。
 
 ## 异常恢复
 开机脚本支持安全模式：新建空文件 `/data/adb/iqoo15_thermal_data/safe_mode` 后重启，模块开机阶段不做任何写入；删除该文件即恢复。
