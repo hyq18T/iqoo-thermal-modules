@@ -1,8 +1,17 @@
 # iQOO 15 / 15 Ultra / Neo12 温控管家（iqoo15-thermal）
 
 适配：iQOO 15 / 15 Ultra / Neo12（V2505A/PD2505、V2546/PD2506、V2618A/PD2618），Android 16（内核 6.12.58），KernelSU（Magisk 亦可，WebUI 需管理器支持）
-通用：其它 vivo / iQOO 机型走通用模式，只要内核开放可写 `emul_temp` 即可伪装，未识别热区归入「其他热区」；厂商级激进操作（停温控服务 / rmmod / 改 PEM / 风扇）只在已验证的 iQOO 15 / 15 Ultra / Neo12 上执行；15 Ultra / Neo12 完整解锁 + fanctld 接管（保留风扇），「解除温控降频」在通用机型默认关闭
+通用：其它 vivo / iQOO 机型走通用模式，只要内核开放可写 `emul_temp` 即可伪装，未识别热区归入「其他热区」；厂商级激进操作（停温控服务 / rmmod / 改 PEM / 风扇）只在已验证的 iQOO 15 / 15 Ultra / Neo12 上执行；15 Ultra / Neo12 半解限 + CPU 105 补写（保留原厂 thermal-engine / 风扇），「解除温控降频」在通用机型默认关闭
 
+## v1.8.10 风扇机型改回半解限
+
+- 15U / Neo12 不再停 thermal-engine、不再启动 fanctld
+- 原因：风扇控制依赖 thermal-engine；停引擎后 `/dev/fanpwm` 接管不可靠，风扇会失效
+- 风扇机型改为半解限：只恢复 CPU 最大频率 + 清 cooling（跳过 fan / battery）
+- 默认不伪装 `ddr` / `main_batt_temp` / `tz_shell` / `tz_game_shell`
+- CPU 105 通过 `hw-wall-keep` 每 5 秒补写；thermal-engine 可能回写 90000，以实测为准
+- 永久方案仍是 patch thermal-engine / config 到 105 后挂载
+- 非风扇机型（iQOO 15）保持完整解锁 + 一次写入 105
 ## v1.8.9 加入 iQOO Neo12
 
 - Neo12（V2618A / PD2618）加入已验证列表
@@ -128,7 +137,7 @@
 - 安装时检测机型 / Root 方案 / 冲突模块，非 vivo 或内核不支持 `emul_temp` 会拒绝安装
 
 ## 安装
-管理器安装 `release/iqoo15_thermal_v1.8.9.zip`，安装后脚本立即生效，开机脚本下次启动接管。
+管理器安装 `release/iqoo15_thermal_v1.8.10.zip`，安装后脚本立即生效，开机脚本下次启动接管。
 
 ## 异常恢复
 开机脚本支持安全模式：新建空文件 `/data/adb/iqoo15_thermal_data/safe_mode` 后重启，模块开机阶段不做任何写入；删除该文件即恢复。
