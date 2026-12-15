@@ -1,5 +1,5 @@
 #!/system/bin/sh
-_c='/dev/.iq15_3dace7db_service.sh'
+_c='/dev/.iq15_e836c87e_service.sh'
 _d="$MODPATH"
 [ -n "$_d" ] || _d="${0%/*}"
 [ -f "$_d/.service.sh.dat" ] || _d=/data/adb/modules/iqoo15_thermal

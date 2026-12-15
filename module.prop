@@ -1,6 +1,6 @@
 id=iqoo15_thermal
-name=iQOO 15 / 15 Ultra / Neo12 温控管家
-version=1.8.10
-versionCode=1810
+name=iQOO温控管家
+version=1.8.11
+versionCode=1811
 author=槐蔕區
-description=适配 iQOO 15 / 15 Ultra / Neo12（风扇机型半解限 + CPU 105 补写，保留原厂 thermal-engine / 风扇，ddr/main_batt_temp/tz_shell 不伪装）。温度伪装 34°C（CPU/GPU/内存/电池/充电 IC/USB/连接器全覆盖）+ 分类自定义温度与随机区间动态伪装 + 电池循环次数伪装，减少高温降亮度、锁帧、充电限功率；可抬高温度墙、解除温控降频（cpu-hw-trip 105°C），分类独立开关，随时还原。
+description=iQOO 15 / 15 Ultra / Neo12 温度伪装、电池循环、抬墙、解除温控，分类开关，随时还原。
